@@ -119,10 +119,10 @@ export function LayersDock({
                       onSelectLayer(layer.id);
                     }
                   }}
-                  className={`flex h-[36px] cursor-pointer items-center gap-1.5 px-1.5 transition-colors ${
+                  className={`mx-1 my-0.5 flex h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border px-1.5 transition-colors ${
                     selected
-                      ? 'bg-[#2a4b61] text-[#eff0f1] ring-1 ring-inset ring-[#3daee9]/55'
-                      : 'bg-[#272b2f] text-[#cfd4d9] hover:bg-[#2f3439]'
+                      ? 'border-[#3daee9]/70 bg-[#2a4b61] text-[#eff0f1]'
+                      : 'border-transparent bg-[#272b2f] text-[#cfd4d9] hover:border-[#3c434a] hover:bg-[#2f3439]'
                   }`}
                 >
                   <button
@@ -142,7 +142,7 @@ export function LayersDock({
                     {layer.visible ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
                   </button>
 
-                  <div className="canvas-checkerboard-sm flex h-[26px] w-[36px] shrink-0 items-center justify-center overflow-hidden border border-[#141618]">
+                  <div className="canvas-checkerboard-sm flex h-[26px] w-[36px] shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#141618]">
                     {layer.thumbnail && (
                       <img
                         src={layer.thumbnail}

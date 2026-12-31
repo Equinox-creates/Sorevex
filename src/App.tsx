@@ -10,6 +10,7 @@ import { AnimationTimeline } from './components/dock/AnimationTimeline';
 import { BrushPresetsDock } from './components/dock/BrushPresetsDock';
 import { ColorSelectorDock } from './components/dock/ColorSelectorDock';
 import { LayersDock } from './components/dock/LayersDock';
+import { ProjectsView, SavedProjectMeta } from './components/projects/ProjectsView';
 import { RepositoryBrowser } from './components/repo/RepositoryBrowser';
 import { MainToolbar } from './components/studio/MainToolbar';
 import { MenuBar } from './components/studio/MenuBar';
@@ -31,6 +32,8 @@ import { createLayerThumbnail } from './utils/painting';
 import { createBlankDocument } from './utils/starterArtwork';
 
 const STORAGE_KEY = 'sorevex-pixel-v4';
+const PROJECTS_INDEX_KEY = 'sorevex-projects-v1';
+const PROJECT_DATA_PREFIX = 'sorevex-proj-data-';
 const MAX_HISTORY = 24;
 
 interface SavedDocPayload {
@@ -81,7 +84,9 @@ function resolveCanvasAtFrame(
 }
 
 export default function App() {
-  const [view, setView] = useState<WorkspaceView>('studio');
+  const [view, setView] = useState<WorkspaceView>('projects');
+  const [projects, setProjects] = useState<SavedProjectMeta[]>([]);
+  const [activeProjectId, setActiveProjectId] = useState<string>('default-sprite-1');
   const [docTitle, setDocTitle] = useState('sprite-1.svx');
   const [docSize, setDocSize] = useState({ width: 64, height: 64 });
   const [layers, setLayers] = useState<Layer[]>([]);
@@ -247,6 +252,76 @@ export default function App() {
     setHistoryIndex(0);
   }, [fitCanvasToViewport, syncActiveFrameCanvases]);
 
+  const persistProjectSnapshot = useCallback(
+    (
+      projId: string,
+      title: string,
+      size: { width: number; height: number },
+      layerList: Layer[],
+      activeId: string,
+      anim: AnimationSettings,
+      frames: Record<string, Record<number, HTMLCanvasElement>>,
+      previewThumb?: string
+    ) => {
+      try {
+        const frameDataUrls: Record<string, Record<number, string>> = {};
+        for (const l of layerList) {
+          frameDataUrls[l.id] = {};
+          const fMap = frames[l.id] || {};
+          for (const [k, c] of Object.entries(fMap)) {
+            frameDataUrls[l.id][Number(k)] = c.toDataURL('image/png');
+          }
+        }
+        const payload: SavedDocPayload = {
+          width: size.width,
+          height: size.height,
+          docTitle: title,
+          layers: layerList,
+          activeLayerId: activeId,
+          animation: anim,
+          frameDataUrls,
+        };
+        localStorage.setItem(`${PROJECT_DATA_PREFIX}${projId}`, JSON.stringify(payload));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+
+        const thumb = previewThumb || (() => {
+          const flat = document.createElement('canvas');
+          flat.width = size.width;
+          flat.height = size.height;
+          const fCtx = flat.getContext('2d')!;
+          fCtx.imageSmoothingEnabled = false;
+          for (const l of layerList) {
+            if (!l.visible) continue;
+            const c = resolveCanvasAtFrame(frames[l.id], 0);
+            if (c) fCtx.drawImage(c, l.offsetX, l.offsetY);
+          }
+          return flat.toDataURL('image/png');
+        })();
+
+        const meta: SavedProjectMeta = {
+          id: projId,
+          title,
+          width: size.width,
+          height: size.height,
+          fps: anim.fps,
+          frameCount: anim.endFrame - anim.startFrame + 1,
+          layerCount: layerList.length,
+          updatedAt: Date.now(),
+          thumbnail: thumb,
+        };
+
+        setProjects((prev) => {
+          const next = [meta, ...prev.filter((p) => p.id !== projId)];
+          localStorage.setItem(PROJECTS_INDEX_KEY, JSON.stringify(next));
+          return next;
+        });
+      } catch {
+        // Ignore localStorage quota overflow
+      }
+    },
+    []
+  );
+
   // Boot from localStorage or open fresh blank animation canvas
   useEffect(() => {
     let cancelled = false;
@@ -310,7 +385,21 @@ export default function App() {
           // Ignore corrupt local save
         }
       }
-      if (!cancelled) loadStarterScene();
+      if (!cancelled) {
+        loadStarterScene();
+        const savedListRaw = localStorage.getItem(PROJECTS_INDEX_KEY);
+        if (savedListRaw) {
+          try {
+            const parsedList = JSON.parse(savedListRaw) as SavedProjectMeta[];
+            if (Array.isArray(parsedList) && parsedList.length > 0) {
+              setProjects(parsedList);
+              setActiveProjectId(parsedList[0].id);
+            }
+          } catch {
+            // ignore corrupt list
+          }
+        }
+      }
     }
     boot();
     return () => {
@@ -371,6 +460,48 @@ export default function App() {
     // renderTick forces recompute when keyframes mutate
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeLayerId, animSettings.onionSkin, currentFrame, isPlaying, layers, renderTick]);
+
+  // Ensure initial default blank project appears in the Projects home page list
+  useEffect(() => {
+    if (!layers.length) return;
+    setProjects((prev) => {
+      if (prev.length > 0) return prev;
+      const initial: SavedProjectMeta = {
+        id: activeProjectId,
+        title: docTitle,
+        width: docSize.width,
+        height: docSize.height,
+        fps: animSettings.fps,
+        frameCount: animSettings.endFrame - animSettings.startFrame + 1,
+        layerCount: layers.length,
+        updatedAt: Date.now(),
+        thumbnail: overviewUrl || '',
+      };
+      try {
+        localStorage.setItem(PROJECTS_INDEX_KEY, JSON.stringify([initial]));
+      } catch {
+        // ignore
+      }
+      return [initial];
+    });
+  }, [activeProjectId, animSettings.endFrame, animSettings.fps, animSettings.startFrame, docSize.height, docSize.width, docTitle, layers.length, overviewUrl]);
+
+  // Generate crisp per-frame thumbnails for the Animation Timeline exposure sheet
+  const frameThumbnails = useMemo(() => {
+    const out: Record<string, Record<number, string>> = {};
+    for (const layer of layers) {
+      out[layer.id] = {};
+      const fMap = layerFramesRef.current[layer.id];
+      if (!fMap) continue;
+      for (const kf of layer.keyframes) {
+        const c = fMap[kf];
+        if (c) out[layer.id][kf] = createLayerThumbnail(c, 36);
+      }
+    }
+    return out;
+    // renderTick forces refresh whenever a frame canvas mutates
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [layers, renderTick]);
 
   // Ensure drawing on a held frame auto-creates an independent keyframe clone
   const ensureEditableKeyframe = useCallback(
@@ -777,19 +908,24 @@ export default function App() {
     width: number;
     height: number;
     background: string | 'transparent';
+    title?: string;
   }) => {
     setIsPlaying(false);
+    const newId = `proj-${Date.now()}`;
     const doc = createBlankDocument(opts.width, opts.height, opts.background);
+    const title = opts.title || doc.title;
     layerFramesRef.current = doc.frames;
-    setDocTitle(doc.title);
+    setActiveProjectId(newId);
+    setDocTitle(title);
     setDocSize({ width: doc.width, height: doc.height });
-    setAnimSettings({
+    const nextAnim: AnimationSettings = {
       fps: doc.fps,
       startFrame: doc.startFrame,
       endFrame: doc.endFrame,
       loop: true,
-      onionSkin: true,
-    });
+      onionSkin: false,
+    };
+    setAnimSettings(nextAnim);
     setCurrentFrame(0);
     syncActiveFrameCanvases(0, doc.layers);
     setLayers(doc.layers);
@@ -806,7 +942,7 @@ export default function App() {
     setHistory([
       {
         id: `hist-new-${Date.now()}`,
-        label: 'New Animation',
+        label: 'New Sprite Project',
         timestamp: Date.now(),
         activeLayerId: topId,
         frameIndex: 0,
@@ -815,35 +951,137 @@ export default function App() {
       },
     ]);
     setHistoryIndex(0);
+    persistProjectSnapshot(newId, title, { width: doc.width, height: doc.height }, doc.layers, topId, nextAnim, doc.frames);
     setView('studio');
-    showToast(`Created ${opts.width} × ${opts.height} px animation`);
+    showToast(`Created ${opts.width} × ${opts.height} px sprite project`);
+  };
+
+  const handleOpenProject = useCallback(
+    async (projectId: string) => {
+      if (projectId === activeProjectId && layers.length) {
+        setView('studio');
+        return;
+      }
+      // Save current project before switching
+      if (layers.length) {
+        persistProjectSnapshot(
+          activeProjectId,
+          docTitle,
+          docSize,
+          layers,
+          activeLayerId,
+          animSettings,
+          layerFramesRef.current,
+          overviewUrl
+        );
+      }
+      const raw = localStorage.getItem(`${PROJECT_DATA_PREFIX}${projectId}`);
+      if (!raw) {
+        setActiveProjectId(projectId);
+        setView('studio');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw) as SavedDocPayload;
+        const loadedFrames: Record<string, Record<number, HTMLCanvasElement>> = {};
+        for (const l of parsed.layers) {
+          loadedFrames[l.id] = {};
+          const fMap = parsed.frameDataUrls[l.id] || {};
+          for (const [k, url] of Object.entries(fMap)) {
+            loadedFrames[l.id][Number(k)] = await loadCanvasFromDataUrl(url, parsed.width, parsed.height);
+          }
+        }
+        layerFramesRef.current = loadedFrames;
+        setActiveProjectId(projectId);
+        setDocTitle(parsed.docTitle || 'sprite.svx');
+        setDocSize({ width: parsed.width, height: parsed.height });
+        setAnimSettings(parsed.animation);
+        setCurrentFrame(parsed.animation.startFrame);
+        syncActiveFrameCanvases(parsed.animation.startFrame, parsed.layers);
+        setLayers(parsed.layers);
+        const topId = parsed.activeLayerId || parsed.layers[parsed.layers.length - 1].id;
+        setActiveLayerId(topId);
+        setRenderTick((t) => t + 1);
+        fitCanvasToViewport(parsed.width, parsed.height);
+        setView('studio');
+      } catch {
+        showToast('Could not load saved project');
+      }
+    },
+    [activeLayerId, activeProjectId, animSettings, docSize, docTitle, fitCanvasToViewport, layers, overviewUrl, persistProjectSnapshot, showToast, syncActiveFrameCanvases]
+  );
+
+  const handleDuplicateProject = (projectId: string) => {
+    const srcMeta = projects.find((p) => p.id === projectId);
+    if (!srcMeta) return;
+    const copyId = `proj-${Date.now()}`;
+    const copyTitle = `${srcMeta.title.replace(/\.svx$/, '')}-copy.svx`;
+    const raw = localStorage.getItem(`${PROJECT_DATA_PREFIX}${projectId}`);
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw) as SavedDocPayload;
+        parsed.docTitle = copyTitle;
+        localStorage.setItem(`${PROJECT_DATA_PREFIX}${copyId}`, JSON.stringify(parsed));
+      } catch {
+        // ignore
+      }
+    }
+    const copyMeta: SavedProjectMeta = {
+      ...srcMeta,
+      id: copyId,
+      title: copyTitle,
+      updatedAt: Date.now(),
+    };
+    setProjects((prev) => {
+      const next = [copyMeta, ...prev];
+      localStorage.setItem(PROJECTS_INDEX_KEY, JSON.stringify(next));
+      return next;
+    });
+    showToast(`Duplicated ${srcMeta.title}`);
+  };
+
+  const handleDeleteProject = (projectId: string) => {
+    if (projects.length <= 1) return;
+    localStorage.removeItem(`${PROJECT_DATA_PREFIX}${projectId}`);
+    setProjects((prev) => {
+      const next = prev.filter((p) => p.id !== projectId);
+      localStorage.setItem(PROJECTS_INDEX_KEY, JSON.stringify(next));
+      if (projectId === activeProjectId && next[0]) {
+        setActiveProjectId(next[0].id);
+      }
+      return next;
+    });
+    showToast('Deleted project');
+  };
+
+  const handleRenameProject = (projectId: string, title: string) => {
+    setProjects((prev) => {
+      const next = prev.map((p) => (p.id === projectId ? { ...p, title, updatedAt: Date.now() } : p));
+      localStorage.setItem(PROJECTS_INDEX_KEY, JSON.stringify(next));
+      return next;
+    });
+    if (projectId === activeProjectId) {
+      setDocTitle(title);
+    }
   };
 
   const handleSaveLocal = useCallback(() => {
     try {
-      const frameDataUrls: Record<string, Record<number, string>> = {};
-      for (const l of layers) {
-        frameDataUrls[l.id] = {};
-        const fMap = layerFramesRef.current[l.id] || {};
-        for (const [k, c] of Object.entries(fMap)) {
-          frameDataUrls[l.id][Number(k)] = c.toDataURL('image/png');
-        }
-      }
-      const payload: SavedDocPayload = {
-        width: docSize.width,
-        height: docSize.height,
+      persistProjectSnapshot(
+        activeProjectId,
         docTitle,
+        docSize,
         layers,
         activeLayerId,
-        animation: animSettings,
-        frameDataUrls,
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      showToast('Animation project saved locally');
+        animSettings,
+        layerFramesRef.current,
+        overviewUrl
+      );
+      showToast(`Saved ${docTitle}`);
     } catch {
       showToast('Project too large for local storage — export frames instead');
     }
-  }, [activeLayerId, animSettings, docSize.height, docSize.width, docTitle, layers, showToast]);
+  }, [activeLayerId, activeProjectId, animSettings, docSize, docTitle, layers, overviewUrl, persistProjectSnapshot, showToast]);
 
   const handleImportImage = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -1148,7 +1386,19 @@ export default function App() {
       />
 
       {/* Main Workspace */}
-      {view === 'studio' ? (
+      {view === 'projects' ? (
+        <ProjectsView
+          projects={projects}
+          activeProjectId={activeProjectId}
+          onOpenProject={handleOpenProject}
+          onCreateProject={handleCreateDocument}
+          onOpenNewDialog={() => setNewDocOpen(true)}
+          onDuplicateProject={handleDuplicateProject}
+          onDeleteProject={handleDeleteProject}
+          onRenameProject={handleRenameProject}
+          onOpenRepo={() => setView('repository')}
+        />
+      ) : view === 'studio' ? (
         <>
           <div className="flex min-h-0 flex-1 overflow-hidden">
             {/* Left Two-Column Toolbox */}
@@ -1281,7 +1531,7 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Bottom Docked Animation Timeline (Default Ready-to-Animate Workspace!) */}
+              {/* Bottom Docked Animation Timeline with Rounded Frame Thumbnails */}
               {timelineVisible && (
                 <AnimationTimeline
                   layers={layers}
@@ -1290,6 +1540,7 @@ export default function App() {
                   isPlaying={isPlaying}
                   settings={animSettings}
                   collapsed={timelineCollapsed}
+                  frameThumbnails={frameThumbnails}
                   onToggleCollapse={() => setTimelineCollapsed((c) => !c)}
                   onSelectFrame={(f) => {
                     setIsPlaying(false);

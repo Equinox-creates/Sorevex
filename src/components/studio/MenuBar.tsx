@@ -172,6 +172,7 @@ export function MenuBar(props: MenuBarProps) {
     {
       name: 'Window',
       items: [
+        { label: 'Projects Home', checked: props.view === 'projects', onClick: () => props.onSetView('projects') },
         { label: 'Sorevex Canvas', checked: props.view === 'studio', onClick: () => props.onSetView('studio') },
         { label: 'Repository Explorer', checked: props.view === 'repository', onClick: () => props.onSetView('repository') },
         { label: 'About Sorevex', checked: props.view === 'about', onClick: () => props.onSetView('about') },

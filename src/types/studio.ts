@@ -1,4 +1,4 @@
-export type WorkspaceView = 'studio' | 'repository' | 'about';
+export type WorkspaceView = 'projects' | 'studio' | 'repository' | 'about';
 
 export type ToolId =
   | 'brush'

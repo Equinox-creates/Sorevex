@@ -278,10 +278,11 @@ export function MainToolbar({
 
       {/* Right: Workspace switcher (Studio / Repository / About) & Dock toggle */}
       <div className="flex items-center gap-1 shrink-0">
-        <div className="flex items-center rounded-[2px] border border-[#1d2023] bg-[#202326] p-[2px]">
+        <div className="flex items-center gap-0.5 rounded-md border border-[#1d2023] bg-[#202326] p-[2px]">
           {(
             [
-              { id: 'studio', label: 'Default' },
+              { id: 'projects', label: 'Projects' },
+              { id: 'studio', label: 'Studio' },
               { id: 'repository', label: 'Repo' },
               { id: 'about', label: 'Info' },
             ] as const
@@ -290,7 +291,7 @@ export function MainToolbar({
               key={w.id}
               type="button"
               onClick={() => onSetView(w.id)}
-              className={`rounded-[1px] px-2 py-0.5 text-[10.5px] font-medium whitespace-nowrap transition-colors ${
+              className={`rounded-[4px] px-2 py-0.5 text-[10.5px] font-medium whitespace-nowrap transition-colors ${
                 view === w.id
                   ? 'bg-[#3daee9] text-[#11151a]'
                   : 'text-[#a5adb5] hover:text-[#eff0f1]'

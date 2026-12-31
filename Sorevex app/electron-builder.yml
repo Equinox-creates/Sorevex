@@ -1,0 +1,36 @@
+appId: com.sorevex.pixelstudio
+productName: Sorevex
+copyright: Copyright © 2026 Sorevex
+
+directories:
+  output: release
+
+files:
+  - main.cjs
+  - preload.cjs
+  - package.json
+  - from: ../dist
+    to: dist
+    filter:
+      - '**/*'
+
+win:
+  target:
+    - nsis
+    - portable
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+
+mac:
+  category: public.app-category.graphics-design
+  target:
+    - dmg
+    - zip
+
+linux:
+  category: Graphics
+  target:
+    - AppImage
+    - deb
