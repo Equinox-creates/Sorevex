@@ -1,0 +1,6 @@
+{
+  "name": "Sorevex",
+  "description": "Sorevex digital painting workspace styled after the KDE/krita desktop interface with multi-layer canvas, brush presets, triangle color selector, pop-up palette, and live repository viewer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

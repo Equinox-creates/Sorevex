@@ -1,0 +1,863 @@
+{
+  "meta": {
+    "full_name": "KDE/krita",
+    "html_url": "https://github.com/KDE/krita",
+    "description": "Krita is a free and open source cross-platform application that offers an end-to-end solution for creating digital art files from scratch built on the KDE and Qt frameworks.",
+    "homepage": "https://invent.kde.org/graphics/krita",
+    "default_branch": "master",
+    "stargazers_count": 11112,
+    "forks_count": 991,
+    "open_issues_count": 0,
+    "license": "GPL-3.0",
+    "size_kb": 11706337,
+    "pushed_at": "2026-12-31T04:02:45Z",
+    "topics": []
+  },
+  "languages": {
+    "C++": 33174673,
+    "Python": 1076261,
+    "C": 730234,
+    "CMake": 581557,
+    "QML": 416852,
+    "HTML": 224991,
+    "Rich Text Format": 217394,
+    "Java": 133761,
+    "Shell": 58139,
+    "SIP": 57043,
+    "NSIS": 35120,
+    "Perl": 24870,
+    "Objective-C++": 16743,
+    "Objective-C": 12576,
+    "Swift": 11281,
+    "GLSL": 11104,
+    "Scheme": 6122,
+    "JavaScript": 1879,
+    "MATLAB": 1659,
+    "Meson": 1283
+  },
+  "root": [
+    {
+      "name": ".clang-format",
+      "path": ".clang-format",
+      "type": "file",
+      "size": 3014
+    },
+    {
+      "name": ".clang-tidy",
+      "path": ".clang-tidy",
+      "type": "file",
+      "size": 3478
+    },
+    {
+      "name": ".git-blame-ignore-revs",
+      "path": ".git-blame-ignore-revs",
+      "type": "file",
+      "size": 426
+    },
+    {
+      "name": ".gitattributes",
+      "path": ".gitattributes",
+      "type": "file",
+      "size": 275
+    },
+    {
+      "name": ".github",
+      "path": ".github",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "type": "file",
+      "size": 612
+    },
+    {
+      "name": ".gitlab-ci.yml",
+      "path": ".gitlab-ci.yml",
+      "type": "file",
+      "size": 5549
+    },
+    {
+      "name": ".gitlab",
+      "path": ".gitlab",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": ".kde-ci.yml",
+      "path": ".kde-ci.yml",
+      "type": "file",
+      "size": 585
+    },
+    {
+      "name": ".lgtm.yml",
+      "path": ".lgtm.yml",
+      "type": "file",
+      "size": 2059
+    },
+    {
+      "name": ".mailmap",
+      "path": ".mailmap",
+      "type": "file",
+      "size": 124
+    },
+    {
+      "name": "3rdparty",
+      "path": "3rdparty",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "3rdparty_plugins",
+      "path": "3rdparty_plugins",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "3rdparty_vendor",
+      "path": "3rdparty_vendor",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "AUTHORS",
+      "path": "AUTHORS",
+      "type": "file",
+      "size": 81
+    },
+    {
+      "name": "CMakeLists.txt",
+      "path": "CMakeLists.txt",
+      "type": "file",
+      "size": 67608
+    },
+    {
+      "name": "CODE_OF_CONDUCT.md",
+      "path": "CODE_OF_CONDUCT.md",
+      "type": "file",
+      "size": 315
+    },
+    {
+      "name": "COPYING",
+      "path": "COPYING",
+      "type": "file",
+      "size": 35147
+    },
+    {
+      "name": "COPYING-CMAKE-SCRIPTS",
+      "path": "COPYING-CMAKE-SCRIPTS",
+      "type": "file",
+      "size": 1499
+    },
+    {
+      "name": "ExtraDesktop.sh",
+      "path": "ExtraDesktop.sh",
+      "type": "file",
+      "size": 54
+    },
+    {
+      "name": "HACKING",
+      "path": "HACKING",
+      "type": "file",
+      "size": 18322
+    },
+    {
+      "name": "HACKING.gitlab-ci.md",
+      "path": "HACKING.gitlab-ci.md",
+      "type": "file",
+      "size": 2361
+    },
+    {
+      "name": "KoAlwaysInline.h",
+      "path": "KoAlwaysInline.h",
+      "type": "file",
+      "size": 435
+    },
+    {
+      "name": "KoConfig.h.cmake",
+      "path": "KoConfig.h.cmake",
+      "type": "file",
+      "size": 1673
+    },
+    {
+      "name": "KoTestConfig.h.cmake",
+      "path": "KoTestConfig.h.cmake",
+      "type": "file",
+      "size": 481
+    },
+    {
+      "name": "LICENSES",
+      "path": "LICENSES",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "Mainpage.dox",
+      "path": "Mainpage.dox",
+      "type": "file",
+      "size": 1818
+    },
+    {
+      "name": "Messages.sh",
+      "path": "Messages.sh",
+      "type": "file",
+      "size": 1168
+    },
+    {
+      "name": "README.android.md",
+      "path": "README.android.md",
+      "type": "file",
+      "size": 1976
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "type": "file",
+      "size": 5070
+    },
+    {
+      "name": "README.packagers.md",
+      "path": "README.packagers.md",
+      "type": "file",
+      "size": 8185
+    },
+    {
+      "name": "StaticMessages.sh",
+      "path": "StaticMessages.sh",
+      "type": "file",
+      "size": 1267
+    },
+    {
+      "name": "action_i18n.pl",
+      "path": "action_i18n.pl",
+      "type": "file",
+      "size": 15435
+    },
+    {
+      "name": "benchmarks",
+      "path": "benchmarks",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "build-tools",
+      "path": "build-tools",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "cmake",
+      "path": "cmake",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "config-android-stdio-forwarding.h.cmake",
+      "path": "config-android-stdio-forwarding.h.cmake",
+      "type": "file",
+      "size": 47
+    },
+    {
+      "name": "config-gsl.h.cmake",
+      "path": "config-gsl.h.cmake",
+      "type": "file",
+      "size": 142
+    },
+    {
+      "name": "config-hash-table-implementation.h.cmake",
+      "path": "config-hash-table-implementation.h.cmake",
+      "type": "file",
+      "size": 149
+    },
+    {
+      "name": "config-hdr.h.cmake",
+      "path": "config-hdr.h.cmake",
+      "type": "file",
+      "size": 157
+    },
+    {
+      "name": "config-high-dpi-scale-factor-rounding-policy.h.in",
+      "path": "config-high-dpi-scale-factor-rounding-policy.h.in",
+      "type": "file",
+      "size": 236
+    },
+    {
+      "name": "config-jpeg.h.cmake",
+      "path": "config-jpeg.h.cmake",
+      "type": "file",
+      "size": 145
+    },
+    {
+      "name": "config-limit-long-tests.h.cmake",
+      "path": "config-limit-long-tests.h.cmake",
+      "type": "file",
+      "size": 190
+    },
+    {
+      "name": "config-mlt.h.cmake",
+      "path": "config-mlt.h.cmake",
+      "type": "file",
+      "size": 91
+    },
+    {
+      "name": "config-mypaint.h.cmake",
+      "path": "config-mypaint.h.cmake",
+      "type": "file",
+      "size": 140
+    },
+    {
+      "name": "config-ocio.h.cmake",
+      "path": "config-ocio.h.cmake",
+      "type": "file",
+      "size": 147
+    },
+    {
+      "name": "config-powf.h.cmake",
+      "path": "config-powf.h.cmake",
+      "type": "file",
+      "size": 123
+    },
+    {
+      "name": "config-qmdiarea-always-show-subwindow-title.h.cmake",
+      "path": "config-qmdiarea-always-show-subwindow-title.h.cmake",
+      "type": "file",
+      "size": 273
+    },
+    {
+      "name": "config-qt-patches-present.h.cmake",
+      "path": "config-qt-patches-present.h.cmake",
+      "type": "file",
+      "size": 648
+    },
+    {
+      "name": "config-safe-asserts.h.cmake",
+      "path": "config-safe-asserts.h.cmake",
+      "type": "file",
+      "size": 156
+    },
+    {
+      "name": "config-seexpr.h.cmake",
+      "path": "config-seexpr.h.cmake",
+      "type": "file",
+      "size": 131
+    },
+    {
+      "name": "config-set-has-border-in-full-screen-default.h.in",
+      "path": "config-set-has-border-in-full-screen-default.h.in",
+      "type": "file",
+      "size": 240
+    },
+    {
+      "name": "config-tiff.h.cmake",
+      "path": "config-tiff.h.cmake",
+      "type": "file",
+      "size": 307
+    },
+    {
+      "name": "config-updaters.h.cmake",
+      "path": "config-updaters.h.cmake",
+      "type": "file",
+      "size": 109
+    },
+    {
+      "name": "config-use-surface-color-management-api.h.cmake",
+      "path": "config-use-surface-color-management-api.h.cmake",
+      "type": "file",
+      "size": 54
+    },
+    {
+      "name": "config_convolution.h.cmake",
+      "path": "config_convolution.h.cmake",
+      "type": "file",
+      "size": 79
+    },
+    {
+      "name": "config_qt5_has_wintab_switch.h.cmake",
+      "path": "config_qt5_has_wintab_switch.h.cmake",
+      "type": "file",
+      "size": 37
+    },
+    {
+      "name": "dev-tools",
+      "path": "dev-tools",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "extracti18n.pl",
+      "path": "extracti18n.pl",
+      "type": "file",
+      "size": 9435
+    },
+    {
+      "name": "krita",
+      "path": "krita",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "kundo2_aware_xgettext.sh",
+      "path": "kundo2_aware_xgettext.sh",
+      "type": "file",
+      "size": 4729
+    },
+    {
+      "name": "libs",
+      "path": "libs",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "metainfo.yaml",
+      "path": "metainfo.yaml",
+      "type": "file",
+      "size": 247
+    },
+    {
+      "name": "packaging",
+      "path": "packaging",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "pch",
+      "path": "pch",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "pics",
+      "path": "pics",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "plugins",
+      "path": "plugins",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "po",
+      "path": "po",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "qmlmodules",
+      "path": "qmlmodules",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "sdk",
+      "path": "sdk",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "setup.cfg",
+      "path": "setup.cfg",
+      "type": "file",
+      "size": 144
+    },
+    {
+      "name": "snapcraft.yaml",
+      "path": "snapcraft.yaml",
+      "type": "file",
+      "size": 35
+    },
+    {
+      "name": "winquirks",
+      "path": "winquirks",
+      "type": "dir",
+      "size": 0
+    }
+  ],
+  "libs": [
+    {
+      "name": ".krazy",
+      "path": "libs/.krazy",
+      "type": "file",
+      "size": 227
+    },
+    {
+      "name": "CMakeLists.txt",
+      "path": "libs/CMakeLists.txt",
+      "type": "file",
+      "size": 745
+    },
+    {
+      "name": "Mainpage.dox",
+      "path": "libs/Mainpage.dox",
+      "type": "file",
+      "size": 21
+    },
+    {
+      "name": "basicflakes",
+      "path": "libs/basicflakes",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "brush",
+      "path": "libs/brush",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "command",
+      "path": "libs/command",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "flake",
+      "path": "libs/flake",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "global",
+      "path": "libs/global",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "image",
+      "path": "libs/image",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "impex",
+      "path": "libs/impex",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "koplugin",
+      "path": "libs/koplugin",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "libkis",
+      "path": "libs/libkis",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "macosutils",
+      "path": "libs/macosutils",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "metadata",
+      "path": "libs/metadata",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "multiarch",
+      "path": "libs/multiarch",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "pigment",
+      "path": "libs/pigment",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "psd",
+      "path": "libs/psd",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "psdutils",
+      "path": "libs/psdutils",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "resources",
+      "path": "libs/resources",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "resourcewidgets",
+      "path": "libs/resourcewidgets",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "store",
+      "path": "libs/store",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "surfacecolormanagementapi",
+      "path": "libs/surfacecolormanagementapi",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "ui",
+      "path": "libs/ui",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "version",
+      "path": "libs/version",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "widgets",
+      "path": "libs/widgets",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "widgetutils",
+      "path": "libs/widgetutils",
+      "type": "dir",
+      "size": 0
+    }
+  ],
+  "plugins": [
+    {
+      "name": ".krazy",
+      "path": "plugins/.krazy",
+      "type": "file",
+      "size": 18
+    },
+    {
+      "name": "CMakeLists.txt",
+      "path": "plugins/CMakeLists.txt",
+      "type": "file",
+      "size": 565
+    },
+    {
+      "name": "Mainpage.dox",
+      "path": "plugins/Mainpage.dox",
+      "type": "file",
+      "size": 102
+    },
+    {
+      "name": "assistants",
+      "path": "plugins/assistants",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "color",
+      "path": "plugins/color",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "dockers",
+      "path": "plugins/dockers",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "extensions",
+      "path": "plugins/extensions",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "filters",
+      "path": "plugins/filters",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "flake",
+      "path": "plugins/flake",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "generators",
+      "path": "plugins/generators",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "impex",
+      "path": "plugins/impex",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "metadata",
+      "path": "plugins/metadata",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "paintops",
+      "path": "plugins/paintops",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "platforms",
+      "path": "plugins/platforms",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "python",
+      "path": "plugins/python",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "qt",
+      "path": "plugins/qt",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "tools",
+      "path": "plugins/tools",
+      "type": "dir",
+      "size": 0
+    }
+  ],
+  "krita": [
+    {
+      "name": ".krazy",
+      "path": "krita/.krazy",
+      "type": "file",
+      "size": 306
+    },
+    {
+      "name": "CMakeLists.txt",
+      "path": "krita/CMakeLists.txt",
+      "type": "file",
+      "size": 15761
+    },
+    {
+      "name": "Info.plist.template",
+      "path": "krita/Info.plist.template",
+      "type": "file",
+      "size": 16069
+    },
+    {
+      "name": "data",
+      "path": "krita/data",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "dtd",
+      "path": "krita/dtd",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "integration",
+      "path": "krita/integration",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "krita.action",
+      "path": "krita/krita.action",
+      "type": "file",
+      "size": 130018
+    },
+    {
+      "name": "krita.exe.manifest.in",
+      "path": "krita/krita.exe.manifest.in",
+      "type": "file",
+      "size": 518
+    },
+    {
+      "name": "krita.qrc",
+      "path": "krita/krita.qrc",
+      "type": "file",
+      "size": 307
+    },
+    {
+      "name": "krita5.xmlgui",
+      "path": "krita/krita5.xmlgui",
+      "type": "file",
+      "size": 17016
+    },
+    {
+      "name": "krita6.exe.manifest.in",
+      "path": "krita/krita6.exe.manifest.in",
+      "type": "file",
+      "size": 751
+    },
+    {
+      "name": "kritamenu.action",
+      "path": "krita/kritamenu.action",
+      "type": "file",
+      "size": 74163
+    },
+    {
+      "name": "kritamenu_android.action",
+      "path": "krita/kritamenu_android.action",
+      "type": "file",
+      "size": 2095
+    },
+    {
+      "name": "kritaversion.cpp",
+      "path": "krita/kritaversion.cpp",
+      "type": "file",
+      "size": 1486
+    },
+    {
+      "name": "main.cc",
+      "path": "krita/main.cc",
+      "type": "file",
+      "size": 42752
+    },
+    {
+      "name": "org.kde.krita.appdata.xml",
+      "path": "krita/org.kde.krita.appdata.xml",
+      "type": "file",
+      "size": 174721
+    },
+    {
+      "name": "org.kde.krita.desktop",
+      "path": "krita/org.kde.krita.desktop",
+      "type": "file",
+      "size": 5005
+    },
+    {
+      "name": "pics",
+      "path": "krita/pics",
+      "type": "dir",
+      "size": 0
+    },
+    {
+      "name": "versioninfo.rc.in",
+      "path": "krita/versioninfo.rc.in",
+      "type": "file",
+      "size": 2254
+    },
+    {
+      "name": "windows_stub_main.cpp",
+      "path": "krita/windows_stub_main.cpp",
+      "type": "file",
+      "size": 271
+    }
+  ],
+  "readme": "![Picture](https://krita.org/images/krita-logo-light.svg)\n\n| CI Name     | Master | Stable | Release |\n| ------------------- | ---------------- | ------ | ------- |\n| Pipeline | [![pipeline status](https://invent.kde.org/graphics/krita/badges/master/pipeline.svg)](https://invent.kde.org/graphics/krita/-/commits/master) | [![pipeline status](https://invent.kde.org/graphics/krita/badges/krita/5.2/pipeline.svg)](https://invent.kde.org/graphics/krita/-/commits/krita/5.2) | [![Latest Release](https://invent.kde.org/graphics/krita/-/badges/release.svg)](https://invent.kde.org/graphics/krita/-/releases) |\n\nNote: Nightly builds are not covered by this table atm\n\nKrita is a free and open source digital painting application. It is for artists who want to create professional work from start to end. Krita is used by comic book artists, illustrators, concept artists, matte and texture painters and in the digital VFX industry.\n\nIf you are reading this on GitHub, be aware that this is just a mirror. Our real code repository is provided by KDE: https://invent.kde.org/graphics/krita.git\n\n![Picture](https://krita.org/images/hero-image-50.webp)\n\n### Repository Status\n\nFor branch: `master`\n\n| Freeze type    | Status                                                               |\n|----------------|----------------------------------------------------------------------|\n| Feature Freeze | features are allowed                                                 |\n| String Freeze  | strings are allowed                                                  |\n\n\n### User Manual\nhttps://docs.krita.org/en/user_manual.html\n\n### Development Notes and Build Instructions\n\nPlease follow [the online documentation](https://docs.krita.org/en/untranslatable_pages/building_krita.html).\n\nOther developer guides, notes and wiki:\n\nhttps://docs.krita.org/en/untranslatable_pages.html\n\nApidox:\n\nhttps://api.kde.org/legacy/krita/html/index.html\n\n### Bugs and Wishes\n\nhttps://bugs.kde.org/buglist.cgi?bug_status=UNCONFIRMED&bug_status=CONFIRMED&bug_status=ASSIGNED&bug_status=REOPENED&list_id=1315444&product=krita&query_format=advanced\n\n### Discussion Forum\n\n* https://krita-artists.org/\n\n### IRC channel\n\nMost of the developers hang out here. If you are interested in helping with the project this is a great place to start.\n\nlibera.chat, #krita\n\n### Project Website\n\nhttps://www.krita.org\n\n### Nightly builds\n\n#### Unstable\n\n* https://cdn.kde.org/ci-builds/graphics/krita/master/\n\n#### Stable\n\n* https://cdn.kde.org/ci-builds/graphics/krita/krita-5.2/\n\n#### Developers builds\n\n##### Linux build with debug symbols in Qt and Krita\n\n1) Go to Jobs section of Krita's CI: https://invent.kde.org/graphics/krita/-/jobs\n2) Search for the latest `linux-debug-weekly` job\n3) Enter the job and click on Artifacts->Browse\n4) Download the AppImage\n\n##### Linux build with ASAN in Qt and Krita\n\n1) Go to Jobs section of Krita's CI: https://invent.kde.org/graphics/krita/-/jobs\n2) Search for the latest `linux-asan-weekly` job\n3) Enter the job and click on Artifacts->Browse\n4) Download the AppImage\n5) Set up environment variable for ASAN:\n    ```bash\n        export ASAN_OPTIONS=new_delete_type_mismatch=0:detect_leaks=0\n    ```\n6) Run the AppImage in the modified environment\n\n##### Windows build with ASAN in Qt and Krita\n\n1) Go to Jobs section of Krita's CI: https://invent.kde.org/graphics/krita/-/jobs\n2) Search for the latest `windows-asan-weekly` job\n3) Enter the job and click on Artifacts->Browse\n4) Download the .zip file\n5) Open terminal\n6) Set up environment variable for ASAN:\n    ```\n        set ASAN_OPTIONS=new_delete_type_mismatch=0:detect_leaks=0\n    ```\n7) Change working directory to `c:\\path\\where\\you\\downloaded\\krita-5.3.0-prealpha-git12345\\bin`.\n   That is important, otherwise ASAN will not be able to locate llvm-symbolizer.exe and the\n   backtraces generated by ASAN will not contain proper symbols.\n    ```\n        cd c:\\path\\where\\you\\downloaded\\krita-5.3.0-prealpha-git12345\\bin\n    ```\n8) Run krita\n    ```\n        krita.com\n    ```\n\n### License\n\nKrita as a whole is licensed under the GNU Public License, Version 3. Individual files may have a different, but compatible license.\n\n### AI Moratorium\n\nSince the Krita developer community cannot currently find consensus on whether the use of AI tools to assist development is acceptable or not, we have decided to put a moratorium on the use of these tools until October 2027. \n\nThe reason for pushing this off to October are:\n\n1) if we'd allow the use of AI in development right now, the backlash from our users and supporters will be furious.\n2) KDE as a whole does not have a policy in place, and if our policy would conflict with KDE's we'd potentially have to revert contributions made with AI\n3) The development of AI itself might change for the better or the worse in the next period. Microsoft is already backtracking from their CoPilot brand. Acceptance of AI can change for better or worse. The environmental impact of AI could lessen.\n\nUntil we make a decision, the use of AI when working on Krita is not allowed.\n"
+}

@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --sv-canvas-surround: #404040;
+    --sv-window: #2a2e32;
+    --sv-panel: #31363b;
+    --sv-panel-dark: #232629;
+    --sv-recess: #1c1e21;
+    --sv-border: #1e2124;
+    --sv-border-light: #3f454b;
+    --sv-text: #eff0f1;
+    --sv-text-muted: #9da5ad;
+    --sv-accent: #3daee9;
+    --sv-accent-dark: #2b7faa;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #232629;
+    color: #eff0f1;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelated {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* Transparency checkerboard */
+.canvas-checkerboard {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #c8c8c8 25%, transparent 25%),
+    linear-gradient(-45deg, #c8c8c8 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #c8c8c8 75%),
+    linear-gradient(-45deg, transparent 75%, #c8c8c8 75%);
+  background-size: 16px 16px;
+  background-position:
+    0 0,
+    0 8px,
+    8px -8px,
+    -8px 0px;
+}
+
+.canvas-checkerboard-sm {
+  background-color: #d6d9dc;
+  background-image:
+    linear-gradient(45deg, #a3a3a3 25%, transparent 25%),
+    linear-gradient(-45deg, #a3a3a3 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #a3a3a3 75%),
+    linear-gradient(-45deg, transparent 75%, #a3a3a3 75%);
+  background-size: 8px 8px;
+  background-position:
+    0 0,
+    0 4px,
+    4px -4px,
+    -4px 0px;
+}
+
+/* Authentic desktop neutral gray canvas surround */
+.studio-workspace-bg {
+  background-color: #404040;
+}
+
+/* Breeze Dark scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #232629;
+  border-left: 1px solid #1b1e21;
+}
+::-webkit-scrollbar-thumb {
+  background: #484f56;
+  border: 2px solid #232629;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3daee9;
+}
+
+/* Classic flat Breeze slider */
+input[type='range'].sv-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #1d2023;
+  border: 1px solid #3c4248;
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type='range'].sv-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #31363b;
+  border: 1px solid #7f878f;
+  cursor: pointer;
+}
+
+input[type='range'].sv-slider::-webkit-slider-thumb:hover {
+  border-color: #3daee9;
+  background: #3daee9;
+}
+
+input[type='range'].sv-slider::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #31363b;
+  border: 1px solid #7f878f;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
