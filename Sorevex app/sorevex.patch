@@ -36,28 +36,53 @@
  #include <QLibraryInfo>
  #include <QLocale>
  #include <QMessageBox>
-@@ -232,8 +234,30 @@
+@@ -232,8 +234,55 @@
      // Workaround a bug in QNetworkManager
      qputenv("QT_BEARER_POLL_TIMEOUT", QByteArray::number(-1));
  
 +    // Sorevex Portable Mode: keep all settings, brushes, and caches beside the executable
 +    {
 +        QString portableBase;
++#ifdef Q_OS_WIN
++        wchar_t exeBuf[32768];
++        const DWORD exeLen = GetModuleFileNameW(nullptr, exeBuf, static_cast<DWORD>(sizeof(exeBuf) / sizeof(exeBuf[0])));
++        if (exeLen > 0 && exeLen < static_cast<DWORD>(sizeof(exeBuf) / sizeof(exeBuf[0]))) {
++            portableBase = QFileInfo(QString::fromWCharArray(exeBuf, static_cast<int>(exeLen))).absolutePath();
++        } else if (argc > 0 && argv[0]) {
++            portableBase = QFileInfo(QString::fromLocal8Bit(argv[0])).absolutePath();
++        }
++#else
 +        const QByteArray appImagePath = qgetenv("APPIMAGE");
 +        if (!appImagePath.isEmpty()) {
 +            portableBase = QFileInfo(QString::fromLocal8Bit(appImagePath)).absolutePath();
 +        } else if (argc > 0 && argv[0]) {
 +            portableBase = QFileInfo(QString::fromLocal8Bit(argv[0])).absolutePath();
 +        }
++#endif
 +        if (!portableBase.isEmpty()) {
 +            const QString dataRoot = QDir(portableBase).absoluteFilePath(QStringLiteral("SorevexData"));
-+            QDir().mkpath(dataRoot + QStringLiteral("/config"));
-+            QDir().mkpath(dataRoot + QStringLiteral("/data"));
-+            QDir().mkpath(dataRoot + QStringLiteral("/cache"));
++            const QString cfgDir = dataRoot + QStringLiteral("/config");
++            const QString dataDir = dataRoot + QStringLiteral("/data");
++            const QString cacheDir = dataRoot + QStringLiteral("/cache");
++            QDir().mkpath(cfgDir);
++            QDir().mkpath(dataDir);
++            QDir().mkpath(cacheDir);
 +            if (QFileInfo(dataRoot).isWritable()) {
-+                qputenv("XDG_CONFIG_HOME", QFile::encodeName(dataRoot + QStringLiteral("/config")));
-+                qputenv("XDG_DATA_HOME", QFile::encodeName(dataRoot + QStringLiteral("/data")));
-+                qputenv("XDG_CACHE_HOME", QFile::encodeName(dataRoot + QStringLiteral("/cache")));
++#ifdef Q_OS_WIN
++                const auto setWinPortableEnv = [](const wchar_t *wideKey, const char *key, const QString &path) {
++                    const QString native = QDir::toNativeSeparators(path);
++                    SetEnvironmentVariableW(wideKey, reinterpret_cast<LPCWSTR>(native.utf16()));
++                    qputenv(key, native.toUtf8());
++                };
++                setWinPortableEnv(L"APPDATA", "APPDATA", cfgDir);
++                setWinPortableEnv(L"LOCALAPPDATA", "LOCALAPPDATA", dataDir);
++                setWinPortableEnv(L"TEMP", "TEMP", cacheDir);
++                setWinPortableEnv(L"TMP", "TMP", cacheDir);
++#else
++                qputenv("XDG_CONFIG_HOME", QFile::encodeName(cfgDir));
++                qputenv("XDG_DATA_HOME", QFile::encodeName(dataDir));
++                qputenv("XDG_CACHE_HOME", QFile::encodeName(cacheDir));
++#endif
 +            }
 +        }
 +    }
@@ -68,7 +93,7 @@
      key = key.replace(":", "_").replace("\\","_");
  
      QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts, true);
-@@ -734,9 +758,9 @@
+@@ -734,9 +783,9 @@
      /// Initialize application info, it will be used by both, Qt and
      /// DrKonqi of the host system
      KAboutData aboutData("krita",
@@ -132,13 +157,12 @@
  
 -    newFileLink->setStyleSheet(blendedStyle);
 -    openFileLink->setStyleSheet(blendedStyle);
--
--    // make drop area QFrame have a dotted line
 +    const QString roundedBtnStyle = blendedStyle +
 +        "\nQPushButton { border-radius: 10px; padding: 8px 14px; border: 1px solid " + blendedColor.name() + "; }";
 +    newFileLink->setStyleSheet(roundedBtnStyle);
 +    openFileLink->setStyleSheet(roundedBtnStyle);
-+
+ 
+-    // make drop area QFrame have a dotted line
 +    // make drop area QFrame have a rounded dotted border
      dropFrameBorder->setObjectName("dropAreaIndicator");
 -    QString dropFrameStyle = QString("QFrame#dropAreaIndicator { border: 4px dotted ").append(blendedColor.name()).append("}");
@@ -180,8 +204,7 @@
      } else {
          color = KisPaintingTweaks::blendColors(baseColor, highlightColor, 0.95);
 -        painter->fillRect(rc, color);
--    }
-+    }
+     }
 +    painter->setBrush(color);
 +    painter->drawRoundedRect(cardRc, kCardRadius, kCardRadius);
  
@@ -195,9 +218,6 @@
 -    // a keyframe will be totally filled in. A hold frame will have a line running through it
 -    if (hasContent && doesFrameExist) {
 -        painter->fillRect(rc, color);
--    }
--
--    // pass of outline for empty keyframes
 +    // Sorevex: draw rounded keyframe card and live miniature frame thumbnail (like Layers docker)
 +    if (hasContent) {
 +        const QImage thumb = index.data(Qt::UserRole + KisAbstractResourceModel::LargeThumbnail).value<QImage>();
@@ -225,8 +245,9 @@
 +            painter->setBrush(Qt::NoBrush);
 +            painter->drawRoundedRect(cardRc, kCardRadius, kCardRadius);
 +        }
-+    }
-+
+     }
+ 
+-    // pass of outline for empty keyframes
 +    // pass of rounded outline for empty keyframes
      if (doesFrameExist && !hasContent) {
 -

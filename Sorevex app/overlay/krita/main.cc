@@ -237,21 +237,46 @@ extern "C" MAIN_EXPORT int MAIN_FN(int argc, char **argv)
     // Sorevex Portable Mode: keep all settings, brushes, and caches beside the executable
     {
         QString portableBase;
+#ifdef Q_OS_WIN
+        wchar_t exeBuf[32768];
+        const DWORD exeLen = GetModuleFileNameW(nullptr, exeBuf, static_cast<DWORD>(sizeof(exeBuf) / sizeof(exeBuf[0])));
+        if (exeLen > 0 && exeLen < static_cast<DWORD>(sizeof(exeBuf) / sizeof(exeBuf[0]))) {
+            portableBase = QFileInfo(QString::fromWCharArray(exeBuf, static_cast<int>(exeLen))).absolutePath();
+        } else if (argc > 0 && argv[0]) {
+            portableBase = QFileInfo(QString::fromLocal8Bit(argv[0])).absolutePath();
+        }
+#else
         const QByteArray appImagePath = qgetenv("APPIMAGE");
         if (!appImagePath.isEmpty()) {
             portableBase = QFileInfo(QString::fromLocal8Bit(appImagePath)).absolutePath();
         } else if (argc > 0 && argv[0]) {
             portableBase = QFileInfo(QString::fromLocal8Bit(argv[0])).absolutePath();
         }
+#endif
         if (!portableBase.isEmpty()) {
             const QString dataRoot = QDir(portableBase).absoluteFilePath(QStringLiteral("SorevexData"));
-            QDir().mkpath(dataRoot + QStringLiteral("/config"));
-            QDir().mkpath(dataRoot + QStringLiteral("/data"));
-            QDir().mkpath(dataRoot + QStringLiteral("/cache"));
+            const QString cfgDir = dataRoot + QStringLiteral("/config");
+            const QString dataDir = dataRoot + QStringLiteral("/data");
+            const QString cacheDir = dataRoot + QStringLiteral("/cache");
+            QDir().mkpath(cfgDir);
+            QDir().mkpath(dataDir);
+            QDir().mkpath(cacheDir);
             if (QFileInfo(dataRoot).isWritable()) {
-                qputenv("XDG_CONFIG_HOME", QFile::encodeName(dataRoot + QStringLiteral("/config")));
-                qputenv("XDG_DATA_HOME", QFile::encodeName(dataRoot + QStringLiteral("/data")));
-                qputenv("XDG_CACHE_HOME", QFile::encodeName(dataRoot + QStringLiteral("/cache")));
+#ifdef Q_OS_WIN
+                const auto setWinPortableEnv = [](const wchar_t *wideKey, const char *key, const QString &path) {
+                    const QString native = QDir::toNativeSeparators(path);
+                    SetEnvironmentVariableW(wideKey, reinterpret_cast<LPCWSTR>(native.utf16()));
+                    qputenv(key, native.toUtf8());
+                };
+                setWinPortableEnv(L"APPDATA", "APPDATA", cfgDir);
+                setWinPortableEnv(L"LOCALAPPDATA", "LOCALAPPDATA", dataDir);
+                setWinPortableEnv(L"TEMP", "TEMP", cacheDir);
+                setWinPortableEnv(L"TMP", "TMP", cacheDir);
+#else
+                qputenv("XDG_CONFIG_HOME", QFile::encodeName(cfgDir));
+                qputenv("XDG_DATA_HOME", QFile::encodeName(dataDir));
+                qputenv("XDG_CACHE_HOME", QFile::encodeName(cacheDir));
+#endif
             }
         }
     }
