@@ -1,0 +1,10 @@
+{
+  "appId": "com.sorevex.pixelstudio",
+  "appName": "Sorevex",
+  "webDir": "../dist",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#232629",
+  "server": {
+    "androidScheme": "https"
+  }
+}
