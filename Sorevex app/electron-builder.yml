@@ -5,6 +5,8 @@ copyright: Copyright © 2026 Sorevex
 directories:
   output: release
 
+artifactName: Sorevex-${version}-${os}-${arch}-portable.${ext}
+
 files:
   - main.cjs
   - preload.cjs
@@ -16,21 +18,17 @@ files:
 
 win:
   target:
-    - nsis
     - portable
 
-nsis:
-  oneClick: false
-  allowToChangeInstallationDirectory: true
+portable:
+  artifactName: Sorevex-${version}-win-portable.exe
 
 mac:
   category: public.app-category.graphics-design
   target:
-    - dmg
     - zip
 
 linux:
   category: Graphics
   target:
     - AppImage
-    - deb

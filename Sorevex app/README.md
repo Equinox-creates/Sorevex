@@ -1,6 +1,6 @@
-# Sorevex App — Desktop & Mobile Packaging
+# Sorevex App — Portable Desktop & Mobile Packaging
 
-This folder contains ready-to-compile packaging files to build **Sorevex** as a standalone desktop app (Electron) or mobile app (Capacitor) using the root Vite web bundle (`../dist`).
+This folder contains ready-to-compile packaging files to build **Sorevex** as a **portable app** with zero system installation required. All saved projects and settings stay stored right next to the executable in a `SorevexData/` folder (falling back to the OS user folder only if run from read-only storage).
 
 ## Prerequisites
 
@@ -15,16 +15,16 @@ This folder contains ready-to-compile packaging files to build **Sorevex** as a 
   npm install
   ```
 
-## Compile Desktop App (Electron)
+## Compile Portable Desktop App (Electron)
 
 ```bash
-# Run built app locally
+# Run locally without installing
 npm run build:web && npm start
 
-# Build installers into ./release
-npm run dist:win     # Windows (.exe installer + portable)
-npm run dist:mac     # macOS (.dmg + .zip)
-npm run dist:linux   # Linux (.AppImage + .deb)
+# Build portable executables into ./release (no installers)
+npm run dist:win     # Windows single portable .exe
+npm run dist:linux   # Linux single portable .AppImage
+npm run dist:mac     # macOS portable .zip bundle
 ```
 
 ## Compile Mobile App (Capacitor)
@@ -37,4 +37,4 @@ npm run cap:add:android   # or npm run cap:add:ios
 npm run cap:sync
 ```
 
-Then open the generated `android/` or `ios/` folder in Android Studio or Xcode to build and sign your app package.
+Then open the generated `android/` or `ios/` folder in Android Studio or Xcode to build and sign your package.
