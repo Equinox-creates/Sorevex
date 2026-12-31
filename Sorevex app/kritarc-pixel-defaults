@@ -1,0 +1,30 @@
+# Sorevex Pixel Art & Animation defaults for native Krita (kritarc)
+# Copy into your portable config directory as "kritarc" before launching.
+
+[General]
+CurrentWorkspace=Animation
+theme=Breeze Dark
+showOutlineWhilePainting=true
+forceShowOutline=true
+
+[Animation]
+frameRate=10
+playbackRangeStart=0
+playbackRangeEnd=15
+autoCreateFrame=true
+onionSkinState=true
+
+[Grid]
+showGrid=true
+snapToGrid=true
+spacingX=1
+spacingY=1
+subdivision=8
+colorMain=#3daee9
+colorSubdivision=#3daee9
+
+[MainWindow]
+DefaultBrushTag=Pixel Art
+
+[File Dialogs]
+ShowWelcomePage=true
